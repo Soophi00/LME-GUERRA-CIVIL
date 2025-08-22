@@ -1,0 +1,515 @@
+/* ========================================
+    1. CONFIGURACIÓN GLOBAL Y VARIABLES
+   ======================================== */
+:root {
+    /* Paleta de Colores */
+    --primary-color: #9A1B2C;
+    --primary-color-hover: #c0392b;
+    --secondary-color: #2c3e50;
+    --text-color: #343a40;
+    --light-text-color: #f8f9fa;
+    --background-light: #f8f9fa;
+    --background-white: #ffffff;
+    --border-color: #dee2e6;
+
+    /* Tipografía */
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Lato', sans-serif;
+
+    /* Estilos reusables */
+    --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+    --transition-speed: 0.3s ease;
+}
+
+/* Reseteo y Estilos Globales */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background-color: var(--background-light);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--secondary-color);
+    margin-top: 0;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--primary-color-hover);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Contenedor principal para centrar contenido */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+/* ========================================
+    2. CABECERA Y NAVEGACIÓN
+   ======================================== */
+.site-header {
+    background-color: var(--background-white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 70px;
+}
+
+.logo a {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    padding: 10px 0;
+}
+
+.main-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+}
+
+.main-nav li {
+    position: relative;
+}
+
+.main-nav a {
+    display: block;
+    padding: 25px 15px;
+    color: var(--secondary-color);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.main-nav a:hover,
+.main-nav li:hover > a {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+}
+
+/* Menú Desplegable (Nivel 2 y 3) */
+.main-nav ul ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--background-white);
+    box-shadow: var(--box-shadow);
+    min-width: 240px;
+    flex-direction: column;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity var(--transition-speed), visibility var(--transition-speed), transform var(--transition-speed);
+}
+
+.main-nav li:hover > ul {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.main-nav ul ul ul {
+    top: -3px; /* Alinea con el borde superior del padre */
+    left: 100%;
+}
+
+.main-nav ul ul a {
+    font-weight: normal;
+    text-transform: none;
+    padding: 12px 20px;
+}
+
+/* Botón de Menú Móvil (Hamburguesa) */
+.nav-toggle {
+    display: none; /* Oculto en escritorio */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.hamburger {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--secondary-color);
+    position: relative;
+    transition: background-color 0s 0.3s;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 3px;
+    background-color: var(--secondary-color);
+    left: 0;
+    transition: transform var(--transition-speed), top var(--transition-speed);
+}
+
+.hamburger::before { top: -8px; }
+.hamburger::after { top: 8px; }
+
+
+/* ========================================
+    3. RESPONSIVIDAD DEL MENÚ
+   ======================================== */
+@media (max-width: 992px) {
+    .nav-toggle {
+        display: block;
+        z-index: 1001; /* Encima del menú */
+    }
+
+    .main-nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 300px;
+        height: 100vh;
+        background-color: var(--background-white);
+        transform: translateX(100%);
+        transition: transform var(--transition-speed);
+        padding-top: 80px;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Clase que se añade con JS */
+    .nav--visible {
+        transform: translateX(0);
+    }
+
+    /* Estilo del menú hamburguesa abierto (la X) */
+    .nav--visible + .nav-toggle .hamburger {
+        background-color: transparent; /* La línea del medio desaparece */
+    }
+    .nav--visible + .nav-toggle .hamburger::before {
+        transform: rotate(45deg);
+        top: 0;
+    }
+    .nav--visible + .nav-toggle .hamburger::after {
+        transform: rotate(-45deg);
+        top: 0;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-nav a {
+        padding: 15px 25px;
+        width: 100%;
+    }
+
+    .main-nav ul ul {
+        position: static;
+        display: flex;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        background-color: #f1f1f1;
+        width: 100%;
+    }
+
+    .main-nav ul ul a {
+        padding-left: 40px; /* Indentación para submenús */
+    }
+    .main-nav ul ul ul a {
+        padding-left: 60px;
+    }
+}
+
+
+/* ========================================
+    4. SECCIONES DE PÁGINA
+   ======================================== */
+main {
+    padding: 40px 0;
+}
+
+/* --- Hero Banner --- */
+.hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../img/banner.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--light-text-color);
+}
+
+.hero-text h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem); /* Texto responsivo */
+    color: var(--light-text-color);
+    margin: 0;
+}
+
+.hero-text p {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    opacity: 0.9;
+}
+
+/* --- Secciones Generales y Encabezados de Página --- */
+.intro-section, .page-header {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.intro-section h2, .page-header h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 20px;
+}
+
+/* --- Contenido Destacado (Tarjetas) --- */
+.featured-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.feature-card {
+    background-color: var(--background-white);
+    padding: 30px;
+    box-shadow: var(--box-shadow);
+    border-radius: var(--border-radius);
+    text-align: center;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* --- Botón Principal --- */
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    padding: 12px 25px;
+    border-radius: 5px;
+    margin-top: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+    border: 2px solid transparent;
+}
+
+.btn:hover {
+    background-color: var(--primary-color-hover);
+    color: var(--light-text-color);
+    transform: scale(1.05);
+}
+
+.btn:focus-visible {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+
+/* ========================================
+    5. PÁGINAS ESPECÍFICAS
+   ======================================== */
+
+/* --- Página de Galería --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item img {
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* --- Página de Contacto (Formulario) --- */
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: var(--background-white);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(154, 27, 44, 0.5);
+}
+
+/* --- Página de Creadores --- */
+.creators-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.creator-card {
+    background-color: var(--background-white);
+    box-shadow: var(--box-shadow);
+    border-radius: var(--border-radius);
+    width: 250px;
+    text-align: center;
+    padding: 20px;
+    transition: transform var(--transition-speed);
+}
+
+.creator-card:hover {
+    transform: translateY(-10px);
+}
+
+.creator-card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary-color);
+    margin: 0 auto 15px auto;
+}
+
+.creator-card h3 { margin: 0 0 5px 0; }
+.creator-card p { font-size: 0.9em; color: #666; }
+
+/* --- Páginas de Contenido Interno --- */
+.content-page {
+    background-color: var(--background-white);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.content-page article {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.content-page article p,
+.content-page article ul {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+}
+
+.content-page article ul { padding-left: 30px; }
+
+.content-image {
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin: 20px 0 30px 0;
+}
+
+
+/* ========================================
+    6. PIE DE PÁGINA (FOOTER)
+   ======================================== */
+.site-footer {
+    background-color: var(--secondary-color);
+    color: #bdc3c7;
+    padding: 40px 0;
+    margin-top: 40px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: center;
+}
+
+.footer-info, .footer-social {
+    flex: 1 1 100%; /* Ocupan todo el ancho en móvil */
+}
+
+@media (min-width: 768px) {
+    .footer-content { text-align: left; }
+    .footer-info { flex: 1; }
+    .footer-social {
+        flex: 0 0 auto; /* No crece, no se encoge, tamaño automático */
+        text-align: right;
+    }
+}
+
+.footer-social a {
+    color: var(--light-text-color);
+    margin: 0 10px;
+    transition: color var(--transition-speed);
+}
+
+.footer-social a:hover {
+    color: var(--primary-color);
+}
